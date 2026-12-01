@@ -117,12 +117,25 @@ def product_detail(request, slug):
         'gallery_images': product.gallery_images.all(),
     })
 
+# core/views.py  ->  make sure these imports exist at the top, then replace your contact view with this one
+import logging
+
+from django.conf import settings
+from django.contrib import messages
+from django.core.mail import send_mail
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_http_methods
+
+from .forms import EnquiryForm
+from .models import Product
+
+logger = logging.getLogger(__name__)
+
 
 @require_http_methods(['GET', 'POST'])
 def contact(request):
     product = None
     slug = request.GET.get('product')
-
     if slug:
         product = Product.objects.filter(slug=slug).first()
 
@@ -130,12 +143,15 @@ def contact(request):
         form = EnquiryForm(request.POST)
 
         if form.is_valid():
-            enquiry = form.save(commit=False)
+            # Honeypot: bots fill the hidden field. Pretend it worked, save nothing.
+            if form.cleaned_data.get('website'):
+                messages.success(request, 'Thank you. We have received your message.')
+                return redirect('contact')
 
+            enquiry = form.save(commit=False)
             if product:
                 enquiry.product = product
-
-            enquiry.save()
+            enquiry.save()  # <- this is what makes it appear in the admin dashboard
 
             try:
                 send_mail(
@@ -143,7 +159,7 @@ def contact(request):
                     message=(
                         f'Name: {enquiry.name}\n'
                         f'Phone: {enquiry.phone}\n'
-                        f'Email: {enquiry.email}\n'
+                        f'Email: {enquiry.email or "-"}\n'
                         f'Interest: {enquiry.get_interest_display()}\n'
                         f'Product: {enquiry.product or "-"}\n\n'
                         f'{enquiry.message}'
@@ -152,29 +168,22 @@ def contact(request):
                     recipient_list=settings.ENQUIRY_NOTIFY_TO,
                 )
             except Exception:
-                pass
+                # The enquiry is already saved; never lose it because email failed.
+                logger.exception('Could not send enquiry notification email')
 
             messages.success(
                 request,
-                'Thank you. We have received your message and will call you within one working day.'
+                'Thank you. We have received your message and will call you within one working day.',
             )
-
             return redirect('contact')
-
     else:
         initial = {}
-
         if product:
-            initial['message'] = (
-                f'I would like a quote for the {product.name}.'
-            )
-
+            initial['message'] = f'I would like a quote for the {product.name}.'
+            initial['interest'] = getattr(product, 'enquiry_interest', 'other')
         form = EnquiryForm(initial=initial)
 
-    return render(request, 'core/contact.html', {
-        'form': form,
-        'product': product,
-    })
+    return render(request, 'core/contact.html', {'form': form, 'product': product})
 
 # ---------- views.py ----------
 from django.shortcuts import render
@@ -655,3 +664,12 @@ def faq(request):
     })
 
 
+from django.shortcuts import render
+
+
+def privacy(request):
+    return render(request, 'core/privacy.html')
+
+
+def custom_404(request, exception):
+    return render(request, 'core/404.html', status=404)

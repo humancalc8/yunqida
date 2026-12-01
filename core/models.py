@@ -217,44 +217,49 @@ class ProductImportDraft(models.Model):
 # CUSTOMER ENQUIRIES
 # =====================================================
 
-class Enquiry(models.Model):
+# core/models.py  ->  add this model (or compare with your existing Enquiry model)
+# After saving run:  python manage.py makemigrations core && python manage.py migrate
 
+from django.db import models
+
+
+class Enquiry(models.Model):
     INTEREST_CHOICES = [
-        ('home', 'Home solar & storage'),
-        ('business', 'Business / commercial'),
-        ('industrial', 'Industrial / large scale'),
-        ('distributor', 'Distribution / partnership'),
+        ('inverter', 'Hybrid inverter'),
+        ('battery', 'Lithium battery'),
+        ('solar', 'Solar panels / full solar system'),
+        ('backup', 'Power backup solution'),
+        ('commercial', 'Commercial / industrial storage'),
         ('other', 'Something else'),
+    ]
+    STATUS_CHOICES = [
+        ('new', 'New'),
+        ('contacted', 'Contacted'),
+        ('quoted', 'Quoted'),
+        ('won', 'Won'),
+        ('closed', 'Closed'),
     ]
 
     name = models.CharField(max_length=120)
-    email = models.EmailField()
     phone = models.CharField(max_length=30)
-
-    interest = models.CharField(
-        max_length=20,
-        choices=INTEREST_CHOICES
-    )
-
-    message = models.TextField()
-
+    email = models.EmailField(blank=True)
+    interest = models.CharField(max_length=20, choices=INTEREST_CHOICES, default='other')
     product = models.ForeignKey(
-        Product,
-        null=True,
-        blank=True,
-        on_delete=models.SET_NULL
+        'Product', null=True, blank=True,
+        on_delete=models.SET_NULL, related_name='enquiries',
     )
-
-    created = models.DateTimeField(auto_now_add=True)
-    handled = models.BooleanField(default=False)
+    message = models.TextField()
+    status = models.CharField(max_length=12, choices=STATUS_CHOICES, default='new')
+    notes = models.TextField(blank=True, help_text='Internal notes (not visible to the customer).')
+    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['-created']
-        verbose_name_plural = 'enquiries'
+        ordering = ['-created_at']
+        verbose_name = 'Enquiry'
+        verbose_name_plural = 'Enquiries'
 
     def __str__(self):
-        return f'{self.name} – {self.get_interest_display()}'
-
+        return f'{self.name} ({self.phone})'
 
 # =====================================================
 # COMPLETED PROJECTS

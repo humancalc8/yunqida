@@ -1,31 +1,754 @@
 {% extends 'core/base.html' %}
-{% block title %}Contact | Yunqida Energy Kenya{% endblock %}
+{% load static %}
+
+{% block title %}Contact Yunqida Kenya | Solar, Inverter & Battery Quotes{% endblock %}
+{% block meta_description %}Contact Yunqida Kenya for solar systems, hybrid inverters and lithium batteries. Call 0114 542 427, WhatsApp us, or visit our Karen office and Mombasa Road warehouse in Nairobi.{% endblock %}
+
+{% block schema_page %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact Yunqida Kenya",
+  "url": "{{ request.scheme }}://{{ request.get_host }}{{ request.path }}",
+  "about": {
+    "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization"
+  }
+}
+</script>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+/* =========================================================
+   YUNQIDA CONTACT PAGE
+   Restrained, professional styling with responsive layout
+   ========================================================= */
+
+.ct-page {
+  background: #f7f8f7;
+  color: var(--c-text-main);
+}
+
+.ct-hero {
+  padding: clamp(54px, 7vw, 88px) 0 clamp(100px, 11vw, 138px);
+  background: var(--c-forest-2);
+  color: #fff;
+}
+
+.ct-hero-inner {
+  max-width: 780px;
+}
+
+.ct-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--c-sun);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.ct-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(36px, 5.3vw, 62px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.ct-hero h1 span {
+  color: var(--c-sun);
+}
+
+.ct-hero p {
+  max-width: 590px;
+  margin: 20px 0 0;
+  color: rgba(255,255,255,.76);
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.8;
+}
+
+/* Main content */
+
+.ct-section {
+  position: relative;
+  margin-top: -64px;
+  padding-bottom: clamp(64px, 8vw, 100px);
+}
+
+.ct-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(310px, .85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* Enquiry form */
+
+.ct-form-card {
+  min-width: 0;
+  padding: clamp(24px, 3.2vw, 42px);
+  background: #fff;
+  border: 1px solid #e5e9e6;
+  border-radius: 8px;
+  box-shadow: 0 12px 34px rgba(20, 35, 29, .06);
+}
+
+.ct-form-heading {
+  padding-bottom: 23px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #e9ece9;
+}
+
+.ct-form-heading h2 {
+  margin: 0;
+  color: var(--c-forest);
+  font-size: clamp(23px, 2.3vw, 29px);
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+
+.ct-form-sub {
+  margin: 8px 0 0;
+  color: #68736d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ct-product {
+  margin: 0 0 22px;
+  padding: 13px 15px;
+  border-left: 3px solid var(--c-sun);
+  background: #f4f6f3;
+  color: #4f5d55;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ct-product strong {
+  color: var(--c-forest);
+}
+
+.ct-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 17px;
+}
+
+.ct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ct-field--message {
+  grid-column: 1 / -1;
+}
+
+.ct-field label {
+  color: #283a32;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 14px;
+  border: 1px solid #dce2dd;
+  border-radius: 5px;
+  outline: none;
+  background: #fff;
+  color: #25352d;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.ct-field select {
+  padding-right: 38px;
+}
+
+.ct-field textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+
+.ct-field input::placeholder,
+.ct-field textarea::placeholder {
+  color: #9aa49e;
+}
+
+.ct-field input:hover,
+.ct-field select:hover,
+.ct-field textarea:hover {
+  border-color: #aebbb2;
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+  border-color: var(--c-forest);
+  box-shadow: 0 0 0 3px rgba(8, 48, 46, .09);
+}
+
+.ct-field.has-error input,
+.ct-field.has-error select,
+.ct-field.has-error textarea {
+  border-color: #b83a32;
+  background: #fffafa;
+}
+
+.ct-error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ct-form-error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #f0c9c5;
+  background: #fff5f4;
+  color: #a52a22;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ct-hp {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+.ct-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 25px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--c-forest);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background .2s ease, opacity .2s ease;
+}
+
+.ct-submit:hover {
+  background: var(--c-forest-2);
+}
+
+.ct-submit:focus-visible {
+  outline: 3px solid var(--c-sun);
+  outline-offset: 3px;
+}
+
+.ct-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.ct-privacy {
+  margin: 13px 0 0;
+  color: #78827c;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* Contact information */
+
+.ct-side {
+  display: grid;
+  gap: 18px;
+}
+
+.ct-card {
+  padding: clamp(23px, 2.8vw, 32px);
+  border-radius: 8px;
+  background: var(--c-forest-2);
+  color: #fff;
+}
+
+.ct-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -.025em;
+}
+
+.ct-card-sub {
+  margin: 8px 0 21px;
+  color: rgba(255,255,255,.68);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.ct-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ct-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255,255,255,.13);
+}
+
+.ct-item:first-child {
+  border-top: 0;
+}
+
+.ct-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 5px;
+  color: var(--c-sun);
+}
+
+.ct-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ct-item > div {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.ct-item small {
+  display: block;
+  margin-bottom: 4px;
+  color: rgba(255,255,255,.57);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.ct-item a,
+.ct-item p {
+  display: block;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.ct-item p {
+  color: rgba(255,255,255,.82);
+  font-weight: 450;
+}
+
+.ct-item a:hover {
+  color: var(--c-sun);
+}
+
+.ct-item .ct-more {
+  display: inline-block;
+  margin-top: 7px;
+  color: var(--c-sun);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ct-item .ct-more:hover {
+  color: #fff;
+}
+
+.ct-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.ct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 750;
+  text-align: center;
+  transition: background .2s ease, color .2s ease;
+}
+
+.ct-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ct-btn--call {
+  background: var(--c-sun);
+  color: var(--c-forest-2);
+}
+
+.ct-btn--call:hover {
+  background: #fff;
+  color: var(--c-forest-2);
+}
+
+.ct-btn--wa {
+  background: #218b55;
+  color: #fff;
+}
+
+.ct-btn--wa:hover {
+  background: #176d42;
+  color: #fff;
+}
+
+/* Helpful note */
+
+.ct-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 18px 19px;
+  border: 1px solid #e1e7e1;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.ct-tip svg {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--c-forest);
+}
+
+.ct-tip p {
+  margin: 0;
+  color: #68736d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ct-tip strong {
+  color: var(--c-forest);
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 900px) {
+  .ct-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .ct-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ct-section {
+    margin-top: -55px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ct-hero {
+    padding: 48px 0 100px;
+  }
+
+  .ct-hero h1 {
+    font-size: clamp(34px, 9vw, 45px);
+  }
+
+  .ct-hero p {
+    margin-top: 15px;
+    font-size: 14px;
+  }
+
+  .ct-section {
+    margin-top: -48px;
+    padding-bottom: 55px;
+  }
+
+  .ct-form-card {
+    padding: 23px 18px;
+  }
+
+  .ct-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .ct-field--message {
+    grid-column: auto;
+  }
+
+  .ct-field input,
+  .ct-field select,
+  .ct-field textarea {
+    font-size: 16px;
+  }
+
+  .ct-card {
+    padding: 23px 19px;
+  }
+
+  .ct-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-field input,
+  .ct-field select,
+  .ct-field textarea,
+  .ct-submit,
+  .ct-btn {
+    transition: none;
+  }
+}
+</style>
+{% endblock %}
+
 {% block content %}
-<section class="page-hero"><div class="wrap"><h1>Get a quote</h1><p class="lead">Tell us what you want to power. We reply within one working day.</p></div></section>
-<section class="section"><div class="wrap contact-grid">
-  <form method="post" class="form" novalidate>
-    {% csrf_token %}
-    {% if product %}<p class="form-note">Enquiring about: <strong>{{ product.name }}</strong></p>{% endif %}
-    {{ form.website }}
-    {% for field in form.visible_fields %}{% if field.name != 'website' %}
-      <div class="field {% if field.errors %}has-error{% endif %}">
-        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-        {{ field }}
-        {% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}
-      </div>
-    {% endif %}{% endfor %}
-    <button class="btn btn-accent" type="submit">Send enquiry</button>
-  </form>
-  <aside class="contact-card">
-    <h2>Talk to us directly</h2>
-    <dl>
-      <div><dt>Phone</dt><dd><a href="tel:{{ SITE.phone|cut:' ' }}">{{ SITE.phone }}</a></dd></div>
-      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/{{ SITE.whatsapp }}" target="_blank" rel="noopener">Start a chat</a></dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></dd></div>
-      <div><dt>Office</dt><dd>{{ SITE.address }}</dd></div>
-      <div><dt>Hours</dt><dd>{{ SITE.hours }}</dd></div>
-    </dl>
-    <p class="note">Tip: a photo of your Kenya Power bill helps us size your system faster.</p>
-  </aside>
-</div></section>
+<div class="ct-page">
+
+  <section class="ct-hero">
+    <div class="container ct-hero-inner">
+      <span class="ct-eyebrow">Contact Yunqida Kenya</span>
+      <h1>Let's find the right energy solution for <span>your needs.</span></h1>
+      <p>
+        Tell us about your home or business requirements. Our team can help
+        you identify a suitable solar, inverter or battery solution.
+      </p>
+    </div>
+  </section>
+
+  <section class="ct-section">
+    <div class="container ct-grid">
+
+      <main class="ct-form-card">
+        <div class="ct-form-heading">
+          <h2>Request a quotation</h2>
+          <p class="ct-form-sub">
+            Share a few details and our team will get back to you within one working day.
+          </p>
+        </div>
+
+        <form method="post" id="enquiryForm">
+          {% csrf_token %}
+
+          {% if product %}
+            <p class="ct-product">
+              Product of interest: <strong>{{ product.name }}</strong>
+            </p>
+          {% endif %}
+
+          {% if form.non_field_errors %}
+            <p class="ct-form-error">{{ form.non_field_errors|join:' ' }}</p>
+          {% endif %}
+
+          {% if messages %}
+            {% for message in messages %}
+              <p class="ct-form-error">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+
+          <div class="ct-hp" aria-hidden="true">
+            {{ form.website }}
+          </div>
+
+          <div class="ct-fields">
+            {% for field in form.visible_fields %}
+              {% if field.name != 'website' %}
+                <div class="ct-field ct-field--{{ field.name }} {% if field.errors %}has-error{% endif %}">
+                  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {{ field }}
+
+                  {% for error in field.errors %}
+                    <p class="ct-error">{{ error }}</p>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+
+          <button class="ct-submit" type="submit" id="enquirySubmit">
+            Send enquiry
+          </button>
+
+          <p class="ct-privacy">
+            Your information will only be used to respond to this enquiry.
+          </p>
+        </form>
+      </main>
+
+      <aside class="ct-side" aria-label="Yunqida Kenya contact information">
+
+        <div class="ct-card">
+          <h2>Contact details</h2>
+          <p class="ct-card-sub">
+            Reach our team directly or visit one of our Nairobi locations.
+          </p>
+
+          <ul class="ct-list">
+
+            <li class="ct-item">
+              <span class="ct-icon">
+                <svg class="ico-stroke" aria-hidden="true">
+                  <use href="#i-phone"></use>
+                </svg>
+              </span>
+              <div>
+                <small>Phone</small>
+                <a href="tel:+254114542427">0114 542 427</a>
+              </div>
+            </li>
+
+            <li class="ct-item">
+              <span class="ct-icon">
+                <svg class="ico" aria-hidden="true">
+                  <use href="#i-whatsapp"></use>
+                </svg>
+              </span>
+              <div>
+                <small>WhatsApp</small>
+                <a href="https://wa.me/254114542427?text=Hello%20Yunqida%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+                   target="_blank" rel="noopener noreferrer">Start a conversation</a>
+              </div>
+            </li>
+
+            <li class="ct-item">
+              <span class="ct-icon">
+                <svg class="ico-stroke" aria-hidden="true">
+                  <use href="#i-mail"></use>
+                </svg>
+              </span>
+              <div>
+                <small>Email</small>
+                <a href="mailto:njeristephanie155@gmail.com">njeristephanie155@gmail.com</a>
+              </div>
+            </li>
+
+            <li class="ct-item">
+              <span class="ct-icon">
+                <svg class="ico-stroke" aria-hidden="true">
+                  <use href="#i-pin"></use>
+                </svg>
+              </span>
+              <div>
+                <small>Karen office</small>
+                <p>Karen End Mall, Shell Petrol Station (Dagoretti Road), Karen, Nairobi</p>
+                <a class="ct-more"
+                   href="https://www.google.com/maps/search/?api=1&amp;query=Karen+End+Mall+Shell+Petrol+Station+Dagoretti+Road+Nairobi"
+                   target="_blank" rel="noopener noreferrer">Get directions →</a>
+              </div>
+            </li>
+
+            <li class="ct-item">
+              <span class="ct-icon">
+                <svg class="ico-stroke" aria-hidden="true">
+                  <use href="#i-warehouse"></use>
+                </svg>
+              </span>
+              <div>
+                <small>Mombasa Road warehouse</small>
+                <p>Red Commercial Complex, Mombasa Road, Nairobi, 00200, Kenya</p>
+                <a class="ct-more"
+                   href="https://www.google.com/maps/place/YUNQIDA+SOLAR+ENERGY+LTD/@-1.2998439,36.6792994,17z/data=!3m1!4b1!4m6!3m5!1s0x182f1d15555fa911:0x784796e2216d8166!8m2!3d-1.2998439!4d36.6818743!16s%2Fg%2F11p2kgp993"
+                   target="_blank" rel="noopener noreferrer">Get directions →</a>
+              </div>
+            </li>
+
+          </ul>
+
+          <div class="ct-actions">
+            <a class="ct-btn ct-btn--call" href="tel:+254114542427">
+              <svg class="ico-stroke" aria-hidden="true">
+                <use href="#i-phone"></use>
+              </svg>
+              Call now
+            </a>
+
+            <a class="ct-btn ct-btn--wa"
+               href="https://wa.me/254114542427"
+               target="_blank" rel="noopener noreferrer">
+              <svg class="ico" aria-hidden="true">
+                <use href="#i-whatsapp"></use>
+              </svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="ct-tip">
+          <svg class="ico-stroke" aria-hidden="true">
+            <use href="#i-solutions"></use>
+          </svg>
+          <p>
+            <strong>Helpful information:</strong>
+            A recent Kenya Power bill or a list of the appliances you want
+            to run can help our team estimate the system size you need.
+            You can share a photo through WhatsApp.
+          </p>
+        </div>
+
+      </aside>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('enquiryForm');
+  var button = document.getElementById('enquirySubmit');
+
+  if (!form || !button) return;
+
+  form.addEventListener('submit', function (event) {
+    if (!form.checkValidity()) {
+      return;
+    }
+
+    if (button.disabled) {
+      event.preventDefault();
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Sending enquiry...';
+  });
+})();
+</script>
 {% endblock %}

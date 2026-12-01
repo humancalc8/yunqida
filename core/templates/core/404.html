@@ -1,0 +1,123 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Page Not Found | Yunqida Kenya{% endblock %}
+{% block meta_description %}The page you are looking for could not be found. Visit Yunqida Kenya for solar systems, inverters and lithium batteries.{% endblock %}
+
+{% block extra_head %}
+<style>
+.error-page {
+    min-height: 68vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    background: #f7f8f7;
+    text-align: center;
+}
+.error-content {
+    width: 100%;
+    max-width: 650px;
+}
+.error-code {
+    margin: 0;
+    color: var(--c-forest);
+    font-size: clamp(90px, 17vw, 160px);
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: -.08em;
+}
+.error-line {
+    width: 54px;
+    height: 4px;
+    margin: 28px auto;
+    background: var(--c-sun);
+}
+.error-content h1 {
+    margin: 0 0 14px;
+    color: var(--c-forest);
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 750;
+    letter-spacing: -.035em;
+}
+.error-content p {
+    max-width: 490px;
+    margin: 0 auto;
+    color: #68736d;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+.error-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 1px solid var(--c-forest);
+    border-radius: 4px;
+    background: var(--c-forest);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+.error-button:hover {
+    background: var(--c-forest-2);
+    color: #fff;
+}
+.error-button--secondary {
+    background: transparent;
+    color: var(--c-forest);
+}
+.error-button--secondary:hover {
+    background: var(--c-forest);
+    color: #fff;
+}
+@media (max-width: 480px) {
+    .error-page {
+        min-height: 60vh;
+        padding: 65px 18px;
+    }
+    .error-actions {
+        flex-direction: column;
+    }
+    .error-button {
+        width: 100%;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="error-page">
+    <div class="error-content">
+        <p class="error-code">404</p>
+        <div class="error-line"></div>
+
+        <h1>We couldn't find that page.</h1>
+
+        <p>
+            The address may be incorrect, or the page may have moved.
+            You can return to our homepage or contact our team for assistance.
+        </p>
+
+        <div class="error-actions">
+            <a class="error-button" href="{% url 'home' %}">
+                Return to homepage
+            </a>
+            <a class="error-button error-button--secondary"
+               href="tel:+254114542427">
+                Call 0114 542 427
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

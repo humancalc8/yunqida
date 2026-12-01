@@ -1,0 +1,445 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Privacy & Cookie Policy | Yunqida Kenya{% endblock %}
+{% block meta_description %}Read how Yunqida Kenya collects, uses, protects and manages personal information and cookies when you use our website or submit an enquiry.{% endblock %}
+
+{% block extra_head %}
+<style>
+.privacy-page {
+    background: #f7f8f7;
+    color: #344139;
+    padding-bottom: 75px;
+}
+.privacy-hero {
+    padding: 65px 0 72px;
+    background: var(--c-forest-2);
+    color: #fff;
+}
+.privacy-hero-inner {
+    max-width: 820px;
+}
+.privacy-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--c-sun);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+.privacy-hero h1 {
+    margin: 0;
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+.privacy-hero p {
+    max-width: 650px;
+    margin: 17px 0 0;
+    color: rgba(255,255,255,.75);
+    font-size: 15px;
+    line-height: 1.8;
+}
+.privacy-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+    margin-top: 38px;
+}
+.privacy-nav {
+    position: sticky;
+    top: 25px;
+    padding: 22px;
+    border: 1px solid #e2e7e2;
+    border-radius: 6px;
+    background: #fff;
+}
+.privacy-nav strong {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--c-forest);
+    font-size: 13px;
+}
+.privacy-nav a {
+    display: block;
+    padding: 8px 0;
+    color: #66736b;
+    font-size: 13px;
+    line-height: 1.5;
+    text-decoration: none;
+}
+.privacy-nav a:hover {
+    color: var(--c-forest);
+}
+.privacy-content {
+    min-width: 0;
+    padding: clamp(23px, 4vw, 42px);
+    border: 1px solid #e2e7e2;
+    border-radius: 6px;
+    background: #fff;
+}
+.privacy-updated {
+    margin: 0 0 27px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8ece8;
+    color: #78837c;
+    font-size: 12px;
+}
+.privacy-content section {
+    scroll-margin-top: 30px;
+    margin-top: 30px;
+}
+.privacy-content section:first-of-type {
+    margin-top: 0;
+}
+.privacy-content h2 {
+    margin: 0 0 12px;
+    color: var(--c-forest);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -.025em;
+}
+.privacy-content h3 {
+    margin: 18px 0 8px;
+    color: #344139;
+    font-size: 15px;
+    font-weight: 700;
+}
+.privacy-content p,
+.privacy-content li {
+    color: #647168;
+    font-size: 14px;
+    line-height: 1.85;
+}
+.privacy-content p {
+    margin: 0 0 12px;
+}
+.privacy-content ul {
+    margin: 10px 0 14px;
+    padding-left: 21px;
+}
+.privacy-content li {
+    padding: 3px 0;
+}
+.privacy-content a {
+    color: var(--c-forest);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+.privacy-contact {
+    margin-top: 35px;
+    padding: 20px;
+    border-left: 3px solid var(--c-sun);
+    background: #f4f6f3;
+}
+.privacy-contact strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--c-forest);
+}
+@media (max-width: 850px) {
+    .privacy-layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .privacy-nav {
+        position: static;
+    }
+    .privacy-nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 15px;
+    }
+}
+@media (max-width: 520px) {
+    .privacy-hero {
+        padding: 48px 0 55px;
+    }
+    .privacy-layout {
+        margin-top: 20px;
+    }
+    .privacy-content {
+        padding: 22px 18px;
+    }
+    .privacy-nav-links {
+        grid-template-columns: 1fr;
+    }
+    .privacy-content h2 {
+        font-size: 19px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="privacy-page">
+
+    <header class="privacy-hero">
+        <div class="container privacy-hero-inner">
+            <span class="privacy-eyebrow">Your information matters</span>
+            <h1>Privacy & Cookie Policy</h1>
+            <p>
+                This policy explains how Yunqida Kenya handles information
+                when you visit our website, contact us or submit an enquiry.
+            </p>
+        </div>
+    </header>
+
+    <div class="container privacy-layout">
+
+        <nav class="privacy-nav" aria-label="Policy sections">
+            <strong>On this page</strong>
+            <div class="privacy-nav-links">
+                <a href="#introduction">1. Introduction</a>
+                <a href="#information">2. Information we collect</a>
+                <a href="#use">3. How we use information</a>
+                <a href="#sharing">4. Sharing information</a>
+                <a href="#security">5. Data security</a>
+                <a href="#retention">6. Data retention</a>
+                <a href="#rights">7. Your privacy rights</a>
+                <a href="#cookies">8. Cookies</a>
+                <a href="#third-party">9. Third-party services</a>
+                <a href="#changes">10. Policy changes</a>
+                <a href="#contact">11. Contact us</a>
+            </div>
+        </nav>
+
+        <main class="privacy-content">
+
+            <p class="privacy-updated">
+                Last updated: 1 December 2026
+            </p>
+
+            <section id="introduction">
+                <h2>1. Introduction</h2>
+                <p>
+                    Yunqida Kenya respects your privacy and is committed to
+                    handling personal information responsibly. This policy
+                    applies to information collected through our website and
+                    through communications you initiate with us.
+                </p>
+                <p>
+                    By using our website, you acknowledge that you have had
+                    the opportunity to read this policy. Where consent is
+                    required by law, we will seek it separately.
+                </p>
+            </section>
+
+            <section id="information">
+                <h2>2. Information we collect</h2>
+                <p>
+                    We may collect information that you voluntarily provide
+                    when you contact us or request a quotation, including:
+                </p>
+                <ul>
+                    <li>Your name.</li>
+                    <li>Your telephone number.</li>
+                    <li>Your email address, if provided.</li>
+                    <li>The products or services you are interested in.</li>
+                    <li>The details and contents of your enquiry.</li>
+                    <li>Any additional information you choose to send to us.</li>
+                </ul>
+                <p>
+                    We may also collect limited technical information when
+                    you browse the website, such as your browser type,
+                    device information, pages visited and general website
+                    usage data, depending on the services and technologies
+                    active on the website.
+                </p>
+            </section>
+
+            <section id="use">
+                <h2>3. How we use your information</h2>
+                <p>We may use the information collected to:</p>
+                <ul>
+                    <li>Respond to your questions and quotation requests.</li>
+                    <li>Contact you about products and services you have asked about.</li>
+                    <li>Help identify suitable solar, inverter and battery solutions.</li>
+                    <li>Arrange consultations, deliveries or other requested services.</li>
+                    <li>Maintain and improve our website and customer service.</li>
+                    <li>Protect our website against spam, fraud and misuse.</li>
+                    <li>Meet applicable legal and regulatory obligations.</li>
+                </ul>
+                <p>
+                    We do not use your enquiry details for unrelated marketing
+                    communications unless we have an appropriate legal basis
+                    or your consent where required.
+                </p>
+            </section>
+
+            <section id="sharing">
+                <h2>4. Sharing information</h2>
+                <p>
+                    We do not sell your personal information. We may share
+                    relevant information only where reasonably necessary,
+                    including:
+                </p>
+                <ul>
+                    <li>
+                        With authorised staff who need the information to
+                        respond to your enquiry or provide a service.
+                    </li>
+                    <li>
+                        With service providers who help us operate our
+                        website, communications or business systems.
+                    </li>
+                    <li>
+                        Where required by applicable law, a court order
+                        or a lawful request from an authorised authority.
+                    </li>
+                </ul>
+                <p>
+                    Where third-party service providers handle personal
+                    information on our behalf, we expect appropriate
+                    safeguards to be applied.
+                </p>
+            </section>
+
+            <section id="security">
+                <h2>5. Data security</h2>
+                <p>
+                    We take reasonable technical and organisational measures
+                    to protect information against unauthorised access,
+                    alteration, disclosure or loss.
+                </p>
+                <p>
+                    No website or electronic transmission can be guaranteed
+                    to be completely secure. You should avoid sending
+                    passwords, payment card details or other highly
+                    confidential information through ordinary website
+                    enquiry forms.
+                </p>
+            </section>
+
+            <section id="retention">
+                <h2>6. How long we keep information</h2>
+                <p>
+                    We retain enquiry and customer information for as long
+                    as reasonably necessary to respond to requests, provide
+                    services, maintain business records, resolve disputes
+                    and meet legal obligations.
+                </p>
+                <p>
+                    When information is no longer required, we will take
+                    reasonable steps to securely delete it or otherwise
+                    dispose of it, subject to applicable legal requirements.
+                </p>
+            </section>
+
+            <section id="rights">
+                <h2>7. Your privacy rights</h2>
+                <p>
+                    Subject to applicable Kenyan data protection law, you
+                    may have the right to:
+                </p>
+                <ul>
+                    <li>Request access to personal information we hold about you.</li>
+                    <li>Request correction of inaccurate or incomplete information.</li>
+                    <li>Request deletion of personal information where applicable.</li>
+                    <li>Object to or request restriction of certain processing.</li>
+                    <li>Withdraw consent where processing is based on consent.</li>
+                    <li>Raise a concern with the relevant data protection authority.</li>
+                </ul>
+                <p>
+                    To make a privacy request, contact us using the details
+                    in the Contact Us section. We may need to verify your
+                    identity before responding.
+                </p>
+            </section>
+
+            <section id="cookies">
+                <h2>8. Cookies and similar technologies</h2>
+                <p>
+                    Cookies are small text files that a website may store
+                    on your device. They help websites remember information
+                    and support certain functions.
+                </p>
+
+                <h3>Essential cookies</h3>
+                <p>
+                    Some cookies may be necessary for the website to work
+                    properly, for example to support security, navigation
+                    or form functionality.
+                </p>
+
+                <h3>Analytics and performance cookies</h3>
+                <p>
+                    If analytics tools are enabled on this website, they
+                    may use cookies or similar technologies to help us
+                    understand website traffic and improve the visitor
+                    experience.
+                </p>
+
+                <h3>Managing cookies</h3>
+                <p>
+                    You can usually manage or delete cookies through your
+                    browser settings. Blocking certain cookies may affect
+                    how parts of the website function.
+                </p>
+                <p>
+                    Where required by law, we will request your consent
+                    before using non-essential cookies. This policy
+                    describes cookie practices; it does not itself provide
+                    a cookie preference or consent control.
+                </p>
+            </section>
+
+            <section id="third-party">
+                <h2>9. Third-party websites and services</h2>
+                <p>
+                    Our website may link to external services such as
+                    WhatsApp, Google Maps or email providers. When you
+                    follow those links, you may be subject to the privacy
+                    policies and terms of those third parties.
+                </p>
+                <p>
+                    We do not control the privacy practices of external
+                    websites. We recommend reviewing their policies before
+                    providing them with personal information.
+                </p>
+            </section>
+
+            <section id="changes">
+                <h2>10. Changes to this policy</h2>
+                <p>
+                    We may update this policy when our website, services
+                    or legal obligations change. The latest version will
+                    be published on this page with its updated date.
+                </p>
+            </section>
+
+            <section id="contact">
+                <h2>11. Contact Yunqida Kenya</h2>
+                <p>
+                    If you have questions about this policy or how your
+                    personal information is handled, contact us:
+                </p>
+
+                <div class="privacy-contact">
+                    <strong>Yunqida Kenya</strong>
+                    <p>
+                        Phone:
+                        <a href="tel:+254114542427">0114 542 427</a>
+                    </p>
+                    <p>
+                        Email:
+                        <a href="mailto:njeristephanie155@gmail.com">
+                            njeristephanie155@gmail.com
+                        </a>
+                    </p>
+                    <p>
+                        Office: Karen End Mall, Shell Petrol Station
+                        (Dagoretti Road), Karen, Nairobi, Kenya.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+{% endblock %}

@@ -1,24 +1,41 @@
 
 import os
-import dj_database_url
-
 from pathlib import Path
+
+import dj_database_url
 from dotenv import load_dotenv
+
+
+# --------------------------------------------------
+# BASE CONFIGURATION
+# --------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 
-# =====================================================
-# SECURITY
-# =====================================================
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 
-SECRET_KEY = "46f7d08db4ab411616933b9df7d383fa7a74204b45300a543ac62dfc33109820a857e15b1252f98b5d37630073c42161"
+if not SECRET_KEY:
+    raise RuntimeError(
+        "DJANGO_SECRET_KEY is missing. "
+        "Add a valid key to your project .env file."
+    )
 
-DEBUG = True
+DEBUG = os.environ.get(
+    "DJANGO_DEBUG",
+)
+
+
+# --------------------------------------------------
+# ALLOWED HOSTS
+# --------------------------------------------------
+
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    "yunqida.co.ke",
+    "www.yunqida.co.ke",
 ]
 
 render_hostname = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
@@ -35,9 +52,12 @@ if extra_hosts:
         if host.strip()
     )
 
-# =====================================================
+ALLOWED_HOSTS = list(set(ALLOWED_HOSTS))
+
+
+# --------------------------------------------------
 # APPLICATIONS
-# =====================================================
+# --------------------------------------------------
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -50,14 +70,14 @@ INSTALLED_APPS = [
     "core",
 ]
 
-# =====================================================
+
+# --------------------------------------------------
 # MIDDLEWARE
-# =====================================================
+# --------------------------------------------------
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
-
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -66,22 +86,24 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-# =====================================================
+
+# --------------------------------------------------
 # URL CONFIGURATION
-# =====================================================
+# --------------------------------------------------
 
 ROOT_URLCONF = "config.urls"
 
-WSGI_APPLICATION = "config.wsgi.application"
 
-# =====================================================
+# --------------------------------------------------
 # TEMPLATES
-# =====================================================
+# --------------------------------------------------
 
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR / "templates"],
+        "DIRS": [
+            BASE_DIR / "templates",
+        ],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -94,16 +116,24 @@ TEMPLATES = [
     },
 ]
 
-# =====================================================
+
+# --------------------------------------------------
+# WSGI
+# --------------------------------------------------
+
+WSGI_APPLICATION = "config.wsgi.application"
+
+
+# --------------------------------------------------
 # DATABASE
-# =====================================================
+# --------------------------------------------------
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 
 if DATABASE_URL:
     DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
+        "default": dj_database_url.config(
+            default=DATABASE_URL,
             conn_max_age=600,
             conn_health_checks=True,
         )
@@ -116,28 +146,42 @@ else:
         }
     }
 
-# =====================================================
+
+# --------------------------------------------------
 # PASSWORD VALIDATION
-# =====================================================
+# --------------------------------------------------
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "UserAttributeSimilarityValidator"
+        ),
     },
     {
-        "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "MinimumLengthValidator"
+        ),
     },
     {
-        "NAME": "django.contrib.auth.password_validation.CommonPasswordValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "CommonPasswordValidator"
+        ),
     },
     {
-        "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
+        "NAME": (
+            "django.contrib.auth.password_validation."
+            "NumericPasswordValidator"
+        ),
     },
 ]
 
-# =====================================================
+
+# --------------------------------------------------
 # INTERNATIONALIZATION
-# =====================================================
+# --------------------------------------------------
 
 LANGUAGE_CODE = "en-us"
 
@@ -147,9 +191,10 @@ USE_I18N = True
 
 USE_TZ = True
 
-# =====================================================
-# STATIC FILES - WHITENOISE
-# =====================================================
+
+# --------------------------------------------------
+# STATIC FILES
+# --------------------------------------------------
 
 STATIC_URL = "/static/"
 
@@ -159,75 +204,91 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# =====================================================
-# MEDIA FILES
-# =====================================================
-
-MEDIA_URL = "/media/"
-
-MEDIA_ROOT = BASE_DIR / "media"
-
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
     },
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": (
+            "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        ),
     },
 }
 
 WHITENOISE_KEEP_ONLY_HASHED_FILES = True
 
-# =====================================================
-# EMAIL
-# =====================================================
 
-EMAIL_BACKEND = (
-    "django.core.mail.backends.console.EmailBackend"
+# --------------------------------------------------
+# MEDIA FILES
+# --------------------------------------------------
+
+MEDIA_URL = "/media/"
+
+MEDIA_ROOT = BASE_DIR / "media"
+
+
+# --------------------------------------------------
+# EMAIL
+# --------------------------------------------------
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL",
+    "website@yunqida.co.ke",
 )
 
-DEFAULT_FROM_EMAIL = "website@yunqida.co.ke"
-
-ENQUIRY_NOTIFY_TO = [
+ENQUIRY_NOTIFY_TO = os.environ.get(
+    "ENQUIRY_NOTIFY_TO",
     "sales@yunqida.co.ke",
-]
+)
 
-# =====================================================
+
+# --------------------------------------------------
 # GOOGLE PLACES
-# =====================================================
+# --------------------------------------------------
 
 GOOGLE_PLACES_API_KEY = os.environ.get(
     "GOOGLE_PLACES_API_KEY",
     "",
 )
 
-GOOGLE_PLACE_ID = os.environ.get(
-    "GOOGLE_PLACE_ID",
+
+# --------------------------------------------------
+# GROQ
+# --------------------------------------------------
+
+GROQ_API_KEY = os.environ.get(
+    "GROQ_API_KEY",
     "",
 )
 
-# =====================================================
-# GROQ CLOUD AI
-# =====================================================
 
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
-
-GROQ_MODEL = os.environ.get(
-    "GROQ_MODEL",
-    "llama-3.3-70b-versatile",
-)
-
-# =====================================================
+# --------------------------------------------------
 # PROXY AND HTTPS SECURITY
-# =====================================================
+# --------------------------------------------------
 
 SECURE_PROXY_SSL_HEADER = (
     "HTTP_X_FORWARDED_PROTO",
     "https",
 )
 
-if not DEBUG:
-    SECURE_SSL_REDIRECT = True
+if DEBUG:
+    # Local development
+    SECURE_SSL_REDIRECT = False
+    SESSION_COOKIE_SECURE = False
+    CSRF_COOKIE_SECURE = False
+    SECURE_HSTS_SECONDS = 0
+
+else:
+    # Production
+    SECURE_SSL_REDIRECT = (
+        os.environ.get(
+            "SECURE_SSL_REDIRECT",
+            "True",
+        ).lower() == "true"
+    )
+
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
 
@@ -235,31 +296,38 @@ if not DEBUG:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
 
-# =====================================================
-# CSRF TRUSTED ORIGINS
-# =====================================================
 
-CSRF_TRUSTED_ORIGINS = []
+# --------------------------------------------------
+# CSRF TRUSTED ORIGINS
+# --------------------------------------------------
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://yunqida.co.ke",
+    "https://www.yunqida.co.ke",
+]
 
 if render_hostname:
     CSRF_TRUSTED_ORIGINS.append(
         f"https://{render_hostname}"
     )
 
-extra_origins = os.environ.get(
+extra_csrf_origins = os.environ.get(
     "CSRF_TRUSTED_ORIGINS",
-    ""
+    "",
 )
 
-if extra_origins:
+if extra_csrf_origins:
     CSRF_TRUSTED_ORIGINS.extend(
         origin.strip()
-        for origin in extra_origins.split(",")
+        for origin in extra_csrf_origins.split(",")
         if origin.strip()
     )
 
-# =====================================================
+CSRF_TRUSTED_ORIGINS = list(set(CSRF_TRUSTED_ORIGINS))
+
+
+# --------------------------------------------------
 # DEFAULT PRIMARY KEY
-# =====================================================
+# --------------------------------------------------
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

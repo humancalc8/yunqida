@@ -1282,41 +1282,43 @@ class BuildProjectAdmin(admin.ModelAdmin):
 # =====================================================
 # CUSTOMER ENQUIRIES
 # =====================================================
+# core/admin.py  ->  keep your other registrations (Product, etc.) and add this one
+from django.contrib import admin
+from django.utils.html import format_html
+
+from .models import Enquiry
+
+
+@admin.action(description='Mark selected enquiries as contacted')
+def mark_contacted(modeladmin, request, queryset):
+    queryset.update(status='contacted')
+
+
+@admin.action(description='Mark selected enquiries as closed')
+def mark_closed(modeladmin, request, queryset):
+    queryset.update(status='closed')
+
 
 @admin.register(Enquiry)
 class EnquiryAdmin(admin.ModelAdmin):
-
-    list_display = (
-        'name',
-        'phone',
-        'interest',
-        'product',
-        'created',
-        'handled',
+    list_display = ('name', 'call', 'email', 'interest', 'product', 'status', 'created_at')
+    list_editable = ('status',)
+    list_filter = ('status', 'interest', 'created_at')
+    search_fields = ('name', 'phone', 'email', 'message', 'product__name')
+    date_hierarchy = 'created_at'
+    readonly_fields = ('created_at',)
+    actions = [mark_contacted, mark_closed]
+    list_per_page = 25
+    fieldsets = (
+        ('Customer', {'fields': ('name', 'phone', 'email')}),
+        ('Enquiry', {'fields': ('interest', 'product', 'message', 'created_at')}),
+        ('Follow-up', {'fields': ('status', 'notes')}),
     )
 
-    list_filter = (
-        'interest',
-        'handled',
-        'created',
-    )
-
-    list_editable = ('handled',)
-
-    search_fields = (
-        'name',
-        'email',
-        'phone',
-        'message',
-    )
-
-    readonly_fields = ('created',)
-
-
-# =====================================================
-# BLOG IMAGE GALLERY
-# =====================================================
-
+    @admin.display(description='Phone')
+    def call(self, obj):
+        digits = ''.join(ch for ch in obj.phone if ch.isdigit() or ch == '+')
+        return format_html('<a href="tel:{}">{}</a>', digits, obj.phone)
 class BlogImageInline(admin.TabularInline):
 
     model = BlogImage

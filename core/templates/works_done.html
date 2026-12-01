@@ -144,7 +144,7 @@ body.page-dark{height:auto!important;overflow-x:hidden}
       </div>
     </div>
     <div class="yq-band">
-      <div><strong>34</strong><span>Project images</span></div>
+      <div><strong>39</strong><span>Project images</span></div>
       <div><strong>Solar</strong><span>Generation and panels</span></div>
       <div><strong>Lithium</strong><span>LiFePO4 battery storage</span></div>
       <div><strong>Backup</strong><span>Hybrid inverter systems</span></div>
@@ -163,6 +163,13 @@ body.page-dark{height:auto!important;overflow-x:hidden}
 {% for _ in "0123456789012345678901234567890123"|make_list %}{% with n=forloop.counter|stringformat:"s" %}{% with src='img/w'|add:n|add:'.png' %}{% cycle 'Yunqida LiFePO4 lithium batteries for home power backup' 'Solar power system installed by Yunqida Energy Kenya' 'Hybrid solar inverter and power backup setup' 'Commercial lithium battery energy storage' 'Rooftop solar panels with battery storage' 'Yunqida power backup system project' as desc silent %}
       <figure class="yq-shot"><button type="button" data-full="{% static src %}" data-cap="{{ desc }}, project {{ n }}"><img src="{% static src %}" alt="{{ desc }}, project {{ n }}" loading="lazy" decoding="async" width="800" height="600"></button><figcaption>{{ desc }}</figcaption></figure>
 {% endwith %}{% endwith %}{% endfor %}
+
+      {# ---- New project photos: p1.jpeg to p5.jpeg ---- #}
+      <figure class="yq-shot"><button type="button" data-full="{% static 'img/p1.jpeg' %}" data-cap="Yunqida solar and lithium battery installation, project 35"><img src="{% static 'img/p1.jpeg' %}" alt="Yunqida solar and lithium battery installation, project 35" loading="lazy" decoding="async"></button><figcaption>Yunqida solar and lithium battery installation</figcaption></figure>
+      <figure class="yq-shot"><button type="button" data-full="{% static 'img/p2.jpeg' %}" data-cap="Hybrid inverter and power backup system, project 36"><img src="{% static 'img/p2.jpeg' %}" alt="Hybrid inverter and power backup system, project 36" loading="lazy" decoding="async"></button><figcaption>Hybrid inverter and power backup system</figcaption></figure>
+      <figure class="yq-shot"><button type="button" data-full="{% static 'img/p3.jpeg' %}" data-cap="LiFePO4 lithium battery storage setup, project 37"><img src="{% static 'img/p3.jpeg' %}" alt="LiFePO4 lithium battery storage setup, project 37" loading="lazy" decoding="async"></button><figcaption>LiFePO4 lithium battery storage setup</figcaption></figure>
+      <figure class="yq-shot"><button type="button" data-full="{% static 'img/p4.jpeg' %}" data-cap="Solar power system by Yunqida Energy Kenya, project 38"><img src="{% static 'img/p4.jpeg' %}" alt="Solar power system by Yunqida Energy Kenya, project 38" loading="lazy" decoding="async"></button><figcaption>Solar power system by Yunqida Energy Kenya</figcaption></figure>
+      <figure class="yq-shot"><button type="button" data-full="{% static 'img/p5.jpeg' %}" data-cap="Completed power backup installation, project 39"><img src="{% static 'img/p5.jpeg' %}" alt="Completed power backup installation, project 39" loading="lazy" decoding="async"></button><figcaption>Completed power backup installation</figcaption></figure>
     </div>
   </div>
 </section>

@@ -23,7 +23,7 @@
   "description": "Inverter installation, power backup solutions, lithium battery storage and solar power systems in Kenya.",
   "url": "{{ request.scheme }}://{{ request.get_host }}/",
   "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/solar1.png' %}",
-  "telephone": "+254700000000",
+  "telephone": "+254114542427",
   "areaServed": {"@type": "Country", "name": "Kenya"},
   "geo": {"@type": "GeoCoordinates", "latitude": -1.2998439, "longitude": 36.6818743},
   "address": {"@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE"},
@@ -39,12 +39,9 @@
 
 <style>
 /* =========================================================
-   YUNQIDA HOME  ·  v5 (SEO)
+   YUNQIDA HOME  ·  v8
    Palette : Ink #0d1430 · Signal #ffe000 · Cream #f1f0e0 · Paper #fff · Mist #f2f3f5
    Buttons : yellow by default (no dark buttons)
-   Order   : Hero (videos) > Categories > Products > Power solutions > Projects > About >
-             Technology (cream) > Services (staggered) > Approach >
-             Clean energy (slider) > Reviews (photo + button) > Contact > CTA (call us)
 ========================================================= */
 html{height:auto!important;overflow-x:clip!important;overflow-y:auto!important;scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;overflow-y:visible!important}
@@ -121,7 +118,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 .yd-top:hover{background:#fff}
 
 /* =========================================================
-   1. HERO  (two clear videos: no tint, no progress line, sound + controls)
+   1. HERO
 ========================================================= */
 .yd-hero{position:relative;isolation:isolate;display:flex;min-height:min(820px,calc(100svh - 70px));align-items:center;overflow:hidden;background:#000;color:#fff}
 .yd-hero__slides{position:absolute;z-index:-1;inset:0;background:#000}
@@ -192,21 +189,33 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 .yd-more p{margin:0;max-width:460px;color:var(--muted);font-size:14px;line-height:1.7}
 
 /* =========================================================
-   4. POWER SOLUTIONS (rail)
+   4. POWER SOLUTIONS (flat, square, premium)
 ========================================================= */
-.yd-arrows{display:flex;gap:10px}
-.yd-arrow{display:grid;width:48px;height:44px;place-items:center;border:1px solid #ffffff90;background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:.25s}
+.yd-arrows{display:flex;gap:8px}
+.yd-arrow{display:grid;width:50px;height:50px;place-items:center;border:1px solid #ffffff55;background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
 .yd-arrow:hover{background:var(--signal);border-color:var(--signal);color:var(--ink)}
-.yd-arrow:disabled{opacity:.35;cursor:default;pointer-events:none}
-.yd-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,calc((100% - 60px)/4));gap:20px;overflow-x:auto;padding-bottom:6px;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.yd-arrow:disabled{opacity:.3;cursor:default;pointer-events:none}
+
+.yd-rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(270px,26vw,330px);gap:20px;align-items:stretch;overflow-x:auto;padding-bottom:8px;scroll-behavior:smooth;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .yd-rail::-webkit-scrollbar{display:none}
-.yd-solution{display:flex;flex-direction:column;background:#fff;color:var(--text);scroll-snap-align:start;transition:transform .4s var(--ease)}
-.yd-solution:hover{transform:translateY(-6px)}
-.yd-solution .yd-frame{--ratio:4/3;background:#f4f5f7}
-.yd-solution__body{display:flex;flex:1;flex-direction:column;padding:24px 24px 28px;border-bottom:4px solid var(--signal)}
-.yd-solution h3{margin:0 0 10px;font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.02em}
-.yd-solution p{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.7}
-.yd-solution .yd-link{margin-top:auto;align-self:flex-start}
+
+.yd-solution{position:relative;display:flex;flex-direction:column;background:#fff;color:var(--text);scroll-snap-align:start;border-radius:0}
+.yd-solution:after{content:"";position:absolute;left:0;bottom:0;width:0;height:4px;background:var(--signal);transition:width .5s var(--ease)}
+.yd-solution:hover:after{width:100%}
+
+/* image stage: white photo background melts into the grey, nothing cropped */
+.yd-solution .yd-frame{aspect-ratio:1/1;width:100%;border-radius:0;background:#f1f3f6;display:grid;place-items:center}
+.yd-solution .yd-frame img{width:100%;height:100%;object-fit:contain;object-position:center;padding:26px;mix-blend-mode:multiply;transition:transform .7s var(--ease)}
+.yd-solution:hover .yd-frame img{transform:scale(1.05)}
+
+.yd-solution__body{display:flex;flex:1;flex-direction:column;padding:26px 26px 30px}
+.yd-solution h3{margin:0 0 10px;font-family:var(--display);font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
+.yd-solution p{margin:0 0 24px;color:var(--muted);font-size:14px;line-height:1.7}
+.yd-solution .yd-link,.yd-section--ink .yd-solution .yd-link{margin-top:auto;align-self:flex-start;color:var(--ink)}
+
+.yd-rail-hint{display:flex;align-items:center;gap:14px;margin-top:22px;color:#ffffff99;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.yd-rail-hint i{flex:1;display:block;height:2px;background:#ffffff26;overflow:hidden}
+.yd-rail-hint i b{display:block;height:100%;width:20%;background:var(--signal)}
 
 /* =========================================================
    5. COMPLETED WORKS
@@ -236,7 +245,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 .yd-who__points span{color:var(--muted);font-size:14px;line-height:1.7}
 
 /* =========================================================
-   6. TECHNOLOGY  (cream, icon cards, slanted accents)
+   6. TECHNOLOGY
 ========================================================= */
 .yd-tech{position:relative;overflow:hidden;background:var(--cream)}
 .yd-tech:before{content:"";position:absolute;left:0;top:0;width:clamp(120px,22vw,320px);height:clamp(12px,1.5vw,20px);background:var(--signal);clip-path:polygon(0 0,100% 0,calc(100% - 22px) 100%,0 100%)}
@@ -256,7 +265,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 .yd-tech .yd-slant--2{bottom:calc(clamp(44px,6vw,92px) - clamp(40px,4.6vw,70px) - 10px)}
 
 /* =========================================================
-   7. SERVICES  (staggered columns)
+   7. SERVICES
 ========================================================= */
 .yd-offer{padding-top:0}
 .yd-offer__grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;min-height:460px;border:1px solid var(--line);background:#fff}
@@ -286,7 +295,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 .yd-approach .yd-lede{margin:22px 0 30px}
 
 /* =========================================================
-   9. CLEAN ENERGY  (slider card + large image)
+   9. CLEAN ENERGY
 ========================================================= */
 .yd-clean__top{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-bottom:clamp(28px,4vw,52px)}
 .yd-clean__top:before{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--signal) 0 14px,var(--line) 14px)}
@@ -310,7 +319,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 .yd-clean__img .yd-frame{--ratio:16/11;height:100%}
 
 /* =========================================================
-   10. REVIEWS  (photo + Google review button)
+   10. REVIEWS
 ========================================================= */
 .yd-trust .yd-split{align-items:center}
 .yd-trust__lede{max-width:430px;margin:22px 0 28px;color:#ffffffc7;font-size:15px;line-height:1.8}
@@ -329,7 +338,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 .yd-details span:last-child{text-align:right;font-weight:600}
 
 /* =========================================================
-   12. FINAL CTA  (call us)
+   12. FINAL CTA
 ========================================================= */
 .yd-final{position:relative;overflow:hidden;padding:clamp(64px,8vw,112px) 0;background:var(--ink);color:#fff}
 .yd-final__tab{position:absolute;top:0;height:clamp(14px,1.8vw,24px);background:var(--signal);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
@@ -359,7 +368,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
  .yd-home{font-size:125%}
 }
 @media(max-width:1100px){
- .yd-rail{grid-auto-columns:minmax(260px,calc((100% - 20px)/2))}
+ .yd-rail{grid-auto-columns:minmax(260px,46%)}
  .yd-works__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .yd-offer__grid{grid-template-columns:1fr 1fr;min-height:0}
  .yd-offer__panel{grid-column:1/-1}
@@ -389,7 +398,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
  .yd-hero__controls{align-self:flex-end}
  .yd-hero__actions .yd-btn{flex:1 1 100%}
  .yd-vol,.yd-vctrl__hint{display:none}
- .yd-rail{grid-auto-columns:minmax(250px,84vw)}
+ .yd-rail{grid-auto-columns:minmax(250px,82vw)}
  .yd-who__points,.yd-tech__items{grid-template-columns:1fr}
  .yd-offer__grid{grid-template-columns:1fr}
  .yd-offer__col,.yd-offer__col:nth-child(2){border-left:0;min-height:0}
@@ -402,6 +411,49 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
  .yd-actions .yd-btn{width:100%}
  .yd-call{width:100%}
 }
+/* ---------- refined small-screen layout ---------- */
+@media(max-width:640px){
+ .yd-home{--gutter:17px;--space:clamp(54px,15vw,78px)}
+ .yd-wrap,.yd-hero__inner{width:calc(100% - 34px)}
+ .yd-hero{min-height:min(740px,calc(100svh - 58px));min-height:max(620px,calc(100svh - 58px))}
+ .yd-hero__inner{padding:76px 0 34px}
+ .yd-hero__content{min-height:0}
+ .yd-hero h1,.yd-hero h2{font-size:clamp(38px,10vw,58px);line-height:1.02}
+ .yd-hero p{max-width:38rem;margin:18px 0 24px;font-size:15px;line-height:1.65}
+ .yd-hero__actions{display:grid;grid-template-columns:1fr;gap:10px;max-width:420px}
+ .yd-hero__actions .yd-btn{width:100%;min-height:50px}
+ .yd-hero__bottom{gap:18px;margin-top:38px}
+ .yd-hero__controls{align-self:flex-start}
+ .yd-cats a{min-height:68px;padding:16px 13px;font-size:13px}
+ .yd-head h2,.yd-h2{font-size:clamp(30px,8vw,42px)}
+ .yd-works__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+ .yd-work .yd-frame{--ratio:1/1}
+ .yd-work__info{padding-top:12px}
+ .yd-work__info h3{font-size:clamp(14px,3.8vw,17px);line-height:1.3}
+ .yd-work__info p{font-size:12px;line-height:1.5}
+ .yd-split,.yd-split--wide-text{gap:28px}
+ .yd-split .yd-split__media{order:0}
+ .yd-frame--shadow{box-shadow:0 18px 40px -28px rgba(13,20,48,.35)}
+ .yd-who__points{gap:18px}
+ .yd-tech__items{gap:12px}
+ .yd-offer__col{padding:26px 20px}
+ .yd-details div{gap:4px}
+ .yd-actions{display:grid;grid-template-columns:1fr;gap:12px}
+ .yd-actions .yd-btn,.yd-actions .yd-link{width:100%;justify-content:center}
+ .yd-final__inner{align-items:stretch}
+ .yd-final h2{font-size:clamp(27px,7.5vw,38px)}
+ .yd-call{width:100%;justify-content:flex-start;padding-right:18px}
+ .yd-call__text strong{font-size:clamp(18px,5vw,22px)}
+}
+@media(max-width:380px){
+ .yd-home{--gutter:14px}
+ .yd-wrap,.yd-hero__inner{width:calc(100% - 28px)}
+ .yd-cats a{padding:14px 10px;font-size:12px}
+ .yd-works__grid{gap:22px 10px}
+ .yd-work__info h3{font-size:13px}
+ .yd-hero h1,.yd-hero h2{font-size:36px}
+}
+
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto!important}
  .yd-home *,.yd-home *:before,.yd-home *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -451,7 +503,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
                 <p>Inverter installation, lithium battery storage and solar power for homes and businesses across Kenya.</p>
                 <div class="yd-hero__actions">
                     <a class="yd-btn" href="{% url 'products' %}">Explore products</a>
-                    <a class="yd-btn yd-btn--ghost" href="{% url 'contact' %}">Talk to us</a>
+                    <a class="yd-btn yd-btn--ghost" href="tel:+254114542427" aria-label="Call Yunqida Kenya on 0114542427">Call us</a>
                 </div>
             </div>
 
@@ -461,7 +513,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
                 <p>Hybrid inverters, lithium batteries and backup power systems for homes and businesses in Kenya.</p>
                 <div class="yd-hero__actions">
                     <a class="yd-btn" href="{% url 'solutions' %}">Explore power solutions</a>
-                    <a class="yd-btn yd-btn--ghost" href="{% url 'contact' %}">Talk to us</a>
+                    <a class="yd-btn yd-btn--ghost" href="tel:+254114542427" aria-label="Call Yunqida Kenya on 0114542427">Call us</a>
                 </div>
             </div>
         </div>
@@ -535,7 +587,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
         <div class="yd-head yd-reveal">
             <div>
                 <span class="yd-kicker">Kenya power solutions</span>
-                <h2>Power solutions</h2>
+                <h2>Power solutions built around you</h2>
             </div>
             <div class="yd-arrows">
                 <button class="yd-arrow" id="ydSolutionPrev" type="button" aria-label="Previous solutions">←</button>
@@ -545,7 +597,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 
         <div class="yd-rail yd-reveal" id="ydSolutionRail" style="--d:1">
             <article class="yd-solution">
-                <div class="yd-frame"><img src="{% static 'img/solar1.png' %}" alt="Power backup solutions for homes and businesses in Kenya" loading="lazy"></div>
+                <div class="yd-frame"><img data-fb src="{% static 'img/1.jpeg' %}" alt="Power backup solutions for homes and businesses in Kenya" loading="lazy" decoding="async"></div>
                 <div class="yd-solution__body">
                     <h3>Power backup solutions</h3>
                     <p>Keep lights, appliances and business equipment running through outages with dependable backup power.</p>
@@ -553,23 +605,31 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
                 </div>
             </article>
             <article class="yd-solution">
-                <div class="yd-frame"><img src="{% static 'img/solar2.png' %}" alt="Inverter installation solutions in Kenya" loading="lazy"></div>
+                <div class="yd-frame"><img data-fb src="{% static 'img/2.jpeg' %}" alt="Inverter installation solutions in Kenya" loading="lazy" decoding="async"></div>
                 <div class="yd-solution__body">
-                    <h3>Inverter installation solutions</h3>
+                    <h3>Inverter installation</h3>
                     <p>Hybrid and backup inverters sized and installed around your loads and usage.</p>
                     <a class="yd-link" href="{% url 'products' %}">Learn more</a>
                 </div>
             </article>
             <article class="yd-solution">
-                <div class="yd-frame"><img src="{% static 'img/solar3.png' %}" alt="Lithium battery solutions for energy storage" loading="lazy"></div>
+                <div class="yd-frame"><img data-fb src="{% static 'img/3.jpeg' %}" alt="Lithium battery solutions for energy storage" loading="lazy" decoding="async"></div>
                 <div class="yd-solution__body">
                     <h3>Lithium battery solutions</h3>
-                    <p>Long-life lithium storage for homes and businesses that need efficient, reliable power.</p>
+                    <p>Long-life LiFePO4 storage for homes and businesses that need efficient, reliable power.</p>
                     <a class="yd-link" href="{% url 'products' %}">Learn more</a>
                 </div>
             </article>
             <article class="yd-solution">
-                <div class="yd-frame"><img src="{% static 'img/solar4.png' %}" alt="Energy efficient power system assessment in Kenya" loading="lazy"></div>
+                <div class="yd-frame"><img data-fb src="{% static 'img/6.jpeg' %}" alt="Solar power systems for homes and businesses in Kenya" loading="lazy" decoding="async"></div>
+                <div class="yd-solution__body">
+                    <h3>Solar power systems</h3>
+                    <p>Solar generation matched to your site, your loads and your daily power needs.</p>
+                    <a class="yd-link" href="{% url 'solutions' %}">Learn more</a>
+                </div>
+            </article>
+            <article class="yd-solution">
+                <div class="yd-frame"><img data-fb src="{% static 'img/5.jpeg' %}" alt="Energy efficiency assessment and power system design in Kenya" loading="lazy" decoding="async"></div>
                 <div class="yd-solution__body">
                     <h3>Energy efficiency assessment</h3>
                     <p>Discuss your requirements and get a power system designed to cut energy waste.</p>
@@ -577,6 +637,8 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
                 </div>
             </article>
         </div>
+
+        <div class="yd-rail-hint" aria-hidden="true"><span>Scroll</span><i><b id="ydRailBar"></b></i></div>
     </div>
 </section>
 
@@ -626,7 +688,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
         <div class="yd-split__media yd-reveal yd-reveal--left">
             <div class="yd-frame yd-frame--shadow" style="--ratio:5/4"><img src="{% static 'img/display.jpeg' %}" alt="Yunqida Solar Energy Ltd Kenya power and inverter solutions" loading="lazy"></div>
             <div class="yd-who__caption">
-                <b>Y</b>
+                
                 <div><strong>Technology with purpose</strong><span>Power solutions for homes and businesses in Kenya</span></div>
             </div>
         </div>
@@ -647,7 +709,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
     </div>
 </section>
 
-<!-- 7. TECHNOLOGY (cream, icon cards, slanted accents) -->
+<!-- 7. TECHNOLOGY -->
 <section class="yd-section yd-tech" id="technology">
     <i class="yd-slant yd-slant--1" aria-hidden="true"></i>
     <i class="yd-slant yd-slant--2" aria-hidden="true"></i>
@@ -671,7 +733,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
     </div>
 </section>
 
-<!-- 8. SERVICES (staggered columns) -->
+<!-- 8. SERVICES -->
 <section class="yd-section yd-offer" id="services" style="padding-bottom:var(--space)">
     <div class="yd-wrap" style="padding-top:var(--space)">
         <div class="yd-offer__grid yd-reveal">
@@ -759,7 +821,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
     </div>
 </section>
 
-<!-- 11. REVIEWS: photo + Google review button -->
+<!-- 11. REVIEWS -->
 <section class="yd-section yd-section--ink yd-trust" id="reviews">
     <div class="yd-wrap yd-split">
         <div class="yd-split__media yd-reveal yd-reveal--left">
@@ -793,7 +855,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
 <section class="yd-section yd-section--mist" id="contact-us">
     <div class="yd-wrap yd-split">
         <div class="yd-split__media yd-reveal yd-reveal--left">
-            <div class="yd-frame yd-frame--shadow"><img src="{% static 'img/5.png' %}" alt="Yunqida Solar Energy Ltd Kenya branch" loading="lazy"></div>
+            <div class="yd-frame yd-frame--shadow"><img src="{% static 'img/background8.png' %}" alt="Yunqida Solar Energy Ltd Kenya branch" loading="lazy"></div>
         </div>
         <div class="yd-reveal yd-reveal--right">
             <span class="yd-kicker">Yunqida Kenya branch</span>
@@ -806,7 +868,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
             </div>
             <div class="yd-actions">
                 <a class="yd-btn" href="https://www.google.com/maps/place/YUNQIDA+SOLAR+ENERGY+LTD/@-1.2998439,36.6792994,17z/data=!3m1!4b1!4m6!3m5!1s0x182f1d15555fa911:0x784796e2216d8166!8m2!3d-1.2998439!4d36.6818743!16s%2Fg%2F11p2kgp993" target="_blank" rel="noopener noreferrer">Find us on Google</a>
-                <a class="yd-link" href="{% url 'contact' %}">Contact our team</a>
+                <a class="yd-link" href="tel:+254114542427" aria-label="Call Yunqida Kenya on 0114542427">Call us</a>
             </div>
         </div>
     </div>
@@ -818,9 +880,9 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
     <i class="yd-final__tab yd-final__tab--2" aria-hidden="true"></i>
     <div class="yd-wrap yd-final__inner yd-reveal">
         <h2>Get your free inverter &amp; power backup quote. <span>Call us</span> today.</h2>
-        <a class="yd-call" href="tel:+254700000000" aria-label="Call Yunqida Kenya on +254 700 000 000">
+        <a class="yd-call" href="tel:+254114542427" aria-label="Call Yunqida Kenya on 0114542427">
             <span class="yd-call__icon"><svg aria-hidden="true"><use href="#yd-phone"></use></svg></span>
-            <span class="yd-call__text"><small>Call us</small><strong>+254 700 000 000</strong></span>
+            <span class="yd-call__text"><small>Call us</small><strong>0114542427</strong></span>
         </a>
     </div>
 </section>
@@ -931,7 +993,7 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
      if(!video)return;
      applyAudio(video);
 
-     /* when a video finishes, move on to the next one (the two videos alternate) */
+     /* when a video finishes, move on to the next one */
      video.addEventListener('ended',function(){if(activeVideo()===video)setSlide(current+1);});
 
      function failed(){
@@ -1046,9 +1108,34 @@ body.yd-home{height:auto!important;min-height:100%;overflow-x:clip!important;ove
    nxt.addEventListener('click',function(){rail.scrollBy({left:step(),behavior:reducedMotion?'auto':'smooth'});});
    rail.addEventListener('scroll',function(){window.requestAnimationFrame(sync);},{passive:true});
    window.addEventListener('resize',sync,{passive:true});
+   window.addEventListener('load',sync);
    sync();
  }
  bindRail('ydSolutionRail','ydSolutionPrev','ydSolutionNext',20);
+
+ /* ---------- Image fallback: try other extensions if a file 404s ---------- */
+ page.querySelectorAll('img[data-fb]').forEach(function(img){
+   var exts=['.jpg','.png','.webp','.JPG','.PNG'],tried=0,base=img.getAttribute('src').replace(/\.[a-z]+$/i,'');
+   img.addEventListener('error',function(){
+     if(tried<exts.length){img.src=base+exts[tried++];}
+   });
+ });
+
+ /* ---------- Rail progress bar ---------- */
+ (function(){
+   var rail=document.getElementById('ydSolutionRail'),bar=document.getElementById('ydRailBar');
+   if(!rail||!bar)return;
+   function upd(){
+     var max=rail.scrollWidth-rail.clientWidth;
+     var vis=Math.max(rail.clientWidth/rail.scrollWidth*100,12);
+     bar.style.width=vis+'%';
+     bar.style.marginLeft=(max>0?rail.scrollLeft/max*(100-vis):0)+'%';
+   }
+   rail.addEventListener('scroll',upd,{passive:true});
+   window.addEventListener('resize',upd);
+   window.addEventListener('load',upd);
+   upd();
+ })();
 
  /* ---------- Clean energy slider ---------- */
  (function(){
